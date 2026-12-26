@@ -1,0 +1,123 @@
+---
+interface Props {
+  earlier?: boolean;
+}
+
+const zh = Astro.url.pathname.startsWith('/zh/');
+const preprint = zh ? '预印本' : 'Preprint';
+
+const recent = [
+  {
+    title: 'CAE-Bench: Benchmarking AI Agents for Reusable CAE Solver Development',
+    url: 'https://arxiv.org/abs/2611.21273',
+    venue: `arXiv · ${preprint}`,
+    year: 2026,
+  },
+  {
+    title: 'From Deferral to Learning: Online In-Context Knowledge Distillation for LLM Cascades',
+    url: 'https://openreview.net/forum?id=KUcCF5qqFL',
+    venue: 'Transactions on Machine Learning Research (TMLR)',
+    year: 2026,
+    arxiv: '2509.22984',
+  },
+  {
+    title: '.tmu: A Low-Entropy Tree-Structured Representation for LLM-Assisted Scientific Writing',
+    url: 'https://aclanthology.org/2026.emnlp-industry.8/',
+    venue: 'EMNLP Industry Track',
+    year: 2026,
+    arxiv: '2603.02873',
+  },
+  {
+    title: 'StarWhisper Telescope: an AI framework for automating end-to-end astronomical observations',
+    url: 'https://www.nature.com/articles/s44172-025-00520-4',
+    venue: 'Communications Engineering',
+    year: 2025,
+  },
+  {
+    title: 'Learning to Help in Multi-Class Settings',
+    url: 'https://openreview.net/forum?id=NCgTbt2j1F',
+    venue: 'ICLR',
+    year: 2025,
+  },
+];
+
+const earlier = [
+  {
+    title: 'Generalizing End-To-End Autonomous Driving In Real-World Environments Using Zero-Shot LLMs',
+    url: 'https://proceedings.mlr.press/v270/dong25a.html',
+    venue: 'CoRL',
+    year: 2024,
+  },
+  {
+    title: 'Efficient Collaboration with Unknown Agents: Ignoring Similar Agents without Checking Similarity',
+    url: 'https://www.ifaamas.org/Proceedings/aamas2024/pdfs/p2363.pdf',
+    venue: zh ? 'AAMAS · 扩展摘要' : 'AAMAS · Extended abstract',
+    year: 2024,
+  },
+  {
+    title: 'Solving Strongly Convex and Smooth Stackelberg Games Without Modeling the Follower',
+    url: 'https://ieeexplore.ieee.org/document/10156010',
+    venue: 'American Control Conference (ACC)',
+    year: 2023,
+    arxiv: '2303.06192',
+  },
+  {
+    title: 'Accelerating Model-Free Policy Optimization Using Model-Based Gradient: A Composite Optimization Perspective',
+    url: 'https://proceedings.mlr.press/v168/li22a.html',
+    venue: 'Learning for Dynamics and Control (L4DC)',
+    year: 2022,
+    arxiv: '2203.11424',
+  },
+
+  {
+    title: 'Sonicmesh: Enhancing 3D Human Mesh Reconstruction in Vision-Impaired Environments With Acoustic Signals',
+    url: 'https://arxiv.org/abs/2412.11325',
+    venue: `arXiv · ${preprint}`,
+    year: 2024,
+  },
+  {
+    title: 'EAPCR: A Universal Feature Extractor for Scientific Data without Explicit Feature Relation Patterns',
+    url: 'https://arxiv.org/abs/2411.08164',
+    venue: `arXiv · ${preprint}`,
+    year: 2024,
+  },
+  {
+    title: 'When to Trust Your Data: Enhancing Dyna-Style Model-Based Reinforcement Learning With Data Filter',
+    url: 'https://arxiv.org/abs/2410.12160',
+    venue: `arXiv · ${preprint}`,
+    year: 2024,
+  },
+  {
+    title: 'Bayes-Optimal, Robust, and Distributionally Robust Policies for Uncertain MDPs',
+    url: 'https://indigo.uic.edu/articles/preprint/Bayes-Optimal_Robust_and_Distributionally_Robust_Policies_for_Uncertain_MDPs/27138990',
+    venue: `UIC · ${preprint}`,
+    year: 2024,
+  },
+  {
+    title: 'Removing Redundant Partner Policies May Be Unnecessary for Ad Hoc Teamwork',
+    url: 'https://indigo.uic.edu/articles/preprint/Removing_Redundant_Partner_Policies_May_Be_Unnecessary_for_Ad_Hoc_Teamwork/27139116',
+    venue: `UIC · ${preprint}`,
+    year: 2024,
+  },
+];
+
+const papers = Astro.props.earlier ? earlier : recent;
+---
+
+{papers.map((paper) => (
+  <p>
+    <a href={paper.url}>{paper.title}</a>
+    <span class="venue">
+      {paper.year} · {paper.venue}
+      {paper.arxiv && <> · <a href={`https://arxiv.org/abs/${paper.arxiv}`}>arXiv</a></>}
+    </span>
+  </p>
+))}
+
+<style>
+  .venue {
+    display: block;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+</style>
