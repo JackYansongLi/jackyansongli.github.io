@@ -65,6 +65,7 @@ export default defineConfig({
          { label: 'The Human Use of Human Beings (Chinese Translation)', translations: { 'zh-CN': '《人有人的用处》中文译文' }, link: 'https://jackyansongli.github.io/zh/human-use-of-human-beings/' },
           { label: 'Theoretical Concepts in Physics (Chinese Translation)', translations: { 'zh-CN': '《物理学中的理论概念》中文译文' }, link: 'https://jackyansongli.github.io/zh/theoretical-concepts-in-physics/' },
           { label: 'Order-of-Magnitude Physics (Chinese Translation)', translations: { 'zh-CN': '《数量级物理学》中文译文' }, link: 'https://jackyansongli.github.io/zh/order-of-magnitude-physics/' },
+          { label: 'Life in Moving Fluids (Chinese Translation)', translations: { 'zh-CN': '《流动中的生命》中文译文' }, link: 'https://jackyansongli.github.io/zh/life-in-moving-fluids/' },
         {
           label: 'Fluid Mechanics',
           translations: { 'zh-CN': 'Fluid Mechanics' },

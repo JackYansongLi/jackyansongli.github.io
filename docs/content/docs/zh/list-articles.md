@@ -8,6 +8,7 @@ description: 本网站发布的所有文章与笔记的完整索引。
 ## 受保护阅读目录
 
 - [《人有人的用处》中文译文](/zh/human-use-of-human-beings/)
+- [《流动中的生命》中文译文](/zh/life-in-moving-fluids/)
 
 ## AI Agent 开发实操
 

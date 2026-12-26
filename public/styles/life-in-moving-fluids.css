@@ -1,0 +1,49 @@
+.vogel-book[hidden] {
+  display: none;
+}
+
+.vogel-book img {
+  display: block;
+  max-width: min(100%, 42rem);
+  height: auto;
+  margin-inline: auto;
+  background-color: white;
+}
+
+.vogel-book :is(a[id], h2, h3) {
+  scroll-margin-top: calc(var(--sl-nav-height, 4rem) + 1.5rem);
+}
+
+.vogel-book p:has(> a[id]:only-child) {
+  margin: 0;
+  height: 0;
+}
+
+.vogel-book p:has(> a:target:only-child) + * {
+  box-shadow: -3px 0 var(--sl-color-text-accent);
+  padding-inline-start: 0.75rem;
+}
+
+.vogel-book .vogel-contents {
+  font-size: var(--sl-text-sm);
+  line-height: 1.9;
+}
+
+.vogel-book .vogel-contents a {
+  display: inline-block;
+  margin-inline-end: 1.2em;
+}
+
+.vogel-book details img {
+  max-width: 100%;
+}
+
+.vogel-book li {
+  overflow-wrap: anywhere;
+}
+
+.vogel-book mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.5rem;
+}

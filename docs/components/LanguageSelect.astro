@@ -4,6 +4,7 @@ import type { Props } from '@astrojs/starlight/props';
 // Starlight 0.28 does not expose this utility through its package exports.
 import { localizedUrl } from '../../node_modules/@astrojs/starlight/utils/localizedUrl';
 
+const isChineseOnlyBook = Astro.url.pathname.startsWith('/zh/life-in-moving-fluids/');
 const targetLocale = Astro.props.locale === 'zh' ? 'root' : 'zh';
 const targetLanguage = config.locales?.[targetLocale]?.lang;
 const label = targetLocale === 'root' ? 'English' : '中文';
@@ -11,7 +12,7 @@ const href = localizedUrl(Astro.url, targetLocale).pathname;
 ---
 
 {
-  config.isMultilingual && (
+  config.isMultilingual && !isChineseOnlyBook && (
     <a class="language-link" href={href} lang={targetLanguage} hreflang={targetLanguage}>
       {label}
     </a>
